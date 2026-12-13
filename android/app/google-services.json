@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "283429067345",
+    "project_id": "campus-event-app-93935",
+    "storage_bucket": "campus-event-app-93935.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:283429067345:android:aefd12ca7e918e8bc3b670",
+        "android_client_info": {
+          "package_name": "com.example.campus_event_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDDiwHlGt6jfGWgKM53s77j596NKYeqrBw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
