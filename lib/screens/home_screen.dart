@@ -25,7 +25,21 @@ class _HomeScreenState extends State<HomeScreen> {
           IconButton(
             tooltip: 'Sign Out',
             icon: const Icon(Icons.logout),
-            onPressed: () => _authService.signOut(),
+            onPressed: () async {
+              final messenger = ScaffoldMessenger.of(context);
+              try {
+                await _authService.signOut();
+                messenger.showSnackBar(
+                  const SnackBar(content: Text('Signed out successfully.')),
+                );
+              } catch (_) {
+                messenger.showSnackBar(
+                  const SnackBar(
+                    content: Text('Unable to sign out. Please try again.'),
+                  ),
+                );
+              }
+            },
           ),
         ],
       ),
