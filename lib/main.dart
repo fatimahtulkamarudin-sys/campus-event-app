@@ -39,6 +39,15 @@ class CampusEventApp extends StatelessWidget {
               body: Center(child: CircularProgressIndicator()),
             );
           }
+          // <-- Add this block here
+          if (snapshot.hasError) {
+            return const Scaffold(
+              body: Center(
+                child: Text('Unable to verify sign-in status. Please refresh.'),
+              ),
+            );
+          }
+          // <-- End of added block
           if (snapshot.hasData) {
             return const HomeScreen();
           }

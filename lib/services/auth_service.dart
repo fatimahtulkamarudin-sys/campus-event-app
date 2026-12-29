@@ -6,11 +6,30 @@ class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-  // Tells the app whether someone is currently logged in or logged out
   Stream<User?> get authStateChanges => _auth.authStateChanges();
   User? get currentUser => _auth.currentUser;
 
-  // 1. Sign up a new user and save their profile to Firestore
+  String _friendlyError(FirebaseAuthException e) {
+    switch (e.code) {
+      case 'invalid-email':
+        return 'Please enter a valid email address.';
+      case 'email-already-in-use':
+        return 'An account with this email already exists.';
+      case 'weak-password':
+        return 'Password is too weak. Use at least 6 characters.';
+      case 'invalid-credential':
+      case 'user-not-found':
+      case 'wrong-password':
+        return 'Email or password is incorrect.';
+      case 'too-many-requests':
+        return 'Too many attempts. Please wait a moment and try again.';
+      case 'network-request-failed':
+        return 'Network error. Please check your internet connection.';
+      default:
+        return e.message ?? 'Authentication failed. Please try again.';
+    }
+  }
+
   Future<String?> registerUser({
     required String name,
     required String email,
@@ -35,15 +54,14 @@ class AuthService {
           .doc(result.user!.uid)
           .set(newUser.toMap());
 
-      return null; // null means no error (success)
+      return null;
     } on FirebaseAuthException catch (e) {
-      return e.message ?? 'Registration failed.';
+      return _friendlyError(e);
     } catch (e) {
       return 'Something went wrong. Please try again.';
     }
   }
 
-  // 2. Log in an existing user
   Future<String?> loginUser({
     required String email,
     required String password,
@@ -53,15 +71,14 @@ class AuthService {
         email: email.trim(),
         password: password,
       );
-      return null; // null means no error (success)
+      return null;
     } on FirebaseAuthException catch (e) {
-      return e.message ?? 'Login failed.';
+      return _friendlyError(e);
     } catch (e) {
       return 'Something went wrong. Please try again.';
     }
   }
 
-  // 3. Log out
   Future<void> signOut() async {
     await _auth.signOut();
   }
