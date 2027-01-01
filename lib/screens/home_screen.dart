@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../services/auth_service.dart';
 import '../models/user_model.dart';
+import 'event_list_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -73,19 +74,16 @@ class _HomeScreenState extends State<HomeScreen> {
                 );
               },
             ),
-          // Placeholder tabs where Fati and Mai will plug in their screens
           Expanded(
-            child: Center(
-              child: _selectedIndex == 0
-                  ? const Text(
-                      'Events Module (Fati)\nReady to connect!',
-                      textAlign: TextAlign.center,
-                    )
-                  : const Text(
+            child: _selectedIndex == 0
+                ? const EventListScreen()
+                // Mai: replace this with your My Registrations screen.
+                : const Center(
+                    child: Text(
                       'My Registrations Module (Mai)\nReady to connect!',
                       textAlign: TextAlign.center,
                     ),
-            ),
+                  ),
           ),
         ],
       ),
